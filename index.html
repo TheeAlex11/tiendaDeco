@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecoTech - Decoración Premium</title>
+    
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.4.0/css/all.css">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.4.0/css/all.min.css">
+   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+    <link rel="stylesheet" href="./assets/css/Style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <nav class="glass">
+                <div class="logo">
+                    <i class="fa-duotone fa-solid fa-home"></i>
+                    DecoTech
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showSection('home')">Inicio</a>
+                    <a href="#" onclick="showSection('products')">Productos</a>
+                    <a href="#" onclick="showSection('about')">Nosotros</a>
+                </div>
+                <div class="user-actions">
+                    <button class="btn cart-btn" onclick="openCart()">
+                        <i class="fa-duotone fa-solid fa-shopping-cart"></i>
+                        Carrito
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="btn btn-primary" id="authBtn" onclick="openAuth()">
+                        <i class="fa-duotone fa-solid fa-user"></i>
+                        <span id="authBtnText">Iniciar Sesión</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <section class="hero glass">
+            <h1>Transforma tu Hogar</h1>
+            <p>Descubre la colección más exclusiva de decoración premium</p>
+            <div class="search-bar glass">
+                <i class="fa-duotone fa-solid fa-search" style="color: rgba(255,255,255,0.5);"></i>
+                <input type="text" id="searchInput" placeholder="Buscar productos..." onkeyup="searchProducts()">
+                <button class="btn" onclick="searchProducts()">Buscar</button>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="section-header">
+                <h2 class="section-title">Productos Destacados</h2>
+                <div class="filter-info" id="filterInfo"></div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+    </div>
+
+    <!-- Modal de Login/Registro -->
+    <div class="modal" id="authModal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 class="modal-title" id="authTitle">Iniciar Sesión</h2>
+                <button class="close-btn" onclick="closeAuth()">×</button>
+            </div>
+            <div id="loginForm">
+                <div class="form-group">
+                    <label><i class="fa-duotone fa-solid fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-duotone fa-solid fa-lock"></i> Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary" style="width: 100%; padding: 12px; justify-content: center;" onclick="login()">
+                    <i class="fa-duotone fa-solid fa-sign-in-alt"></i> Entrar
+                </button>
+                <p style="text-align: center; color: rgba(255,255,255,0.6); margin-top: 15px;">
+                    ¿No tienes cuenta? <a href="#" style="color: #8a2be2; font-weight: 600;" onclick="showRegister()">Regístrate</a>
+                </p>
+            </div>
+            <div id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label><i class="fa-duotone fa-solid fa-user"></i> Nombre Completo</label>
+                    <input type="text" id="registerName" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-duotone fa-solid fa-envelope"></i> Email</label>
+                    <input type="email" id="registerEmail" placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-duotone fa-solid fa-lock"></i> Contraseña</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary" style="width: 100%; padding: 12px; justify-content: center;" onclick="register()">
+                    <i class="fa-duotone fa-solid fa-user-plus"></i> Crear Cuenta
+                </button>
+                <p style="text-align: center; color: rgba(255,255,255,0.6); margin-top: 15px;">
+                    ¿Ya tienes cuenta? <a href="#" style="color: #8a2be2; font-weight: 600;" onclick="showLogin()">Inicia Sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del Carrito -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 class="modal-title">Tu Carrito</h2>
+                <button class="close-btn" onclick="closeCart()">×</button>
+            </div>
+            <div id="cartItems"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Cuenta -->
+    <div class="modal" id="accountModal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 class="modal-title">Mi Cuenta</h2>
+                <button class="close-btn" onclick="closeAccount()">×</button>
+            </div>
+            <div class="user-info glass" id="userInfo"></div>
+            <button class="btn btn-primary" style="width: 100%; padding: 12px; justify-content: center;" onclick="logout()">
+                <i class="fa-duotone fa-solid fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <script src="./assets/js/Script.js"></script>
+</body>
+</html>
