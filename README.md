@@ -1,12 +1,3 @@
----
-title: "DecoTech - Decoración Premium"
-author: "TheeAlex11"
-version: "1.0.0"
-description: "Sitio web moderno de decoración premium con efecto glassmorphism, catálogo de productos, autenticación y carrito de compras."
-license: "MIT"
-created: "2025-10-31"
----
-
 # 🏠 DecoTech - Decoración Premium
 
 **DecoTech** es una página web moderna y elegante dedicada a la **decoración del hogar**, ofreciendo una experiencia visual atractiva, fluida y responsiva.  
@@ -44,3 +35,13 @@ DecoTech/
 │   └── img/                  # (Opcional) Imágenes de productos o interfaz
 │
 └── README.md                 # Documentación del proyecto
+```
+---
+
+## 🖼 Capturas de Pantalla
+
+> *Previsualización de la web*  
+
+![Main](capUno.png)  
+
+---
